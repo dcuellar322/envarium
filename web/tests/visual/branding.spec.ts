@@ -9,16 +9,17 @@ test('the shell loads the approved wordmark, favicon, and domain icons', async (
 }) => {
   await installAlphaMocks(page)
   await page.goto(browserBootstrapPath())
-  const brand = page.getByRole('link', { name: 'Envarium dashboard' })
+  const brand = page.getByRole('link', { name: 'Envarium dashboard, Local development control' })
   await expect(brand.locator('.brand-wordmark')).toBeVisible()
   expect(
     await brand
       .locator('.brand-wordmark')
       .evaluate((image) => (image as HTMLImageElement).naturalWidth),
   ).toBeGreaterThan(0)
-  await expect(
-    page.getByRole('link', { name: 'Projects', exact: true }).locator('use'),
-  ).toHaveAttribute('href', '/brand/interface.svg#projects')
+  await expect(page.getByRole('link', { name: /^Projects \d+$/ }).locator('use')).toHaveAttribute(
+    'href',
+    '/brand/interface.svg#projects',
+  )
   const colors = await page.locator('html').evaluate((element) => {
     const style = getComputedStyle(element)
     return ['--accent', '--accent-2', '--bg', '--panel', '--text'].map((name) =>
@@ -31,6 +32,7 @@ test('the shell loads the approved wordmark, favicon, and domain icons', async (
   await page.setViewportSize({ width: 720, height: 1050 })
   await expect(brand.locator('.brand-mark').first()).toBeVisible()
   await expect(brand.locator('.brand-wordmark')).not.toBeVisible()
+  await expect(page.getByRole('link', { name: 'Projects', exact: true })).toBeVisible()
 })
 
 test('high contrast preserves a legible logo and navigation at both sidebar sizes', async ({

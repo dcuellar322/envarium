@@ -11,6 +11,7 @@ defineProps<{ connection: 'connecting' | 'connected' | 'disconnected' }>()
 const projects = useProjectCatalog()
 const host = useHostObservation()
 const system = useSystemInfo()
+const brandTagline = 'Local development control'
 
 const navigation = [
   { to: '/', label: 'Dashboard', icon: LayoutDashboard },
@@ -32,7 +33,7 @@ const tools = [
 
 <template>
   <aside class="sidebar" aria-label="Primary navigation">
-    <RouterLink class="brand" to="/" aria-label="Envarium dashboard">
+    <RouterLink class="brand" to="/" :aria-label="`Envarium dashboard, ${brandTagline}`">
       <img class="brand-mark" src="/brand/mark.svg" alt="" width="40" height="40" />
       <img
         class="brand-mark brand-mark--contrast"
@@ -48,7 +49,7 @@ const tools = [
           alt=""
           width="610"
           height="144"
-        /><small>Local development control</small></span
+        /><small>{{ brandTagline }}</small></span
       >
     </RouterLink>
     <p class="nav-label">Command center</p>
@@ -58,7 +59,7 @@ const tools = [
         :key="item.to"
         class="nav-item"
         :to="item.to"
-        :aria-label="item.label"
+        :aria-label="'count' in item ? undefined : item.label"
       >
         <BrandIcon v-if="'brandIcon' in item" :name="item.brandIcon" class="nav-icon" />
         <component
@@ -282,11 +283,18 @@ const tools = [
     display: block;
   }
   .brand-copy,
-  .nav-copy,
   .nav-label,
   .count,
   .agent-card {
     display: none;
+  }
+  .nav-copy {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
   }
   .nav-item {
     justify-content: center;

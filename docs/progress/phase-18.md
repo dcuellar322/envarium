@@ -735,3 +735,9 @@ GitHub's RustSec job reports findings and opens issues.
 Verification includes Go unit tests, vet, vulnerability scanning, and
 the empty-database migration check, plus web and site lint, type checks,
 unit tests, and production builds. Site build validation passes.
+
+The upgraded axe check identified two sidebar names that omitted visible text.
+The brand link now includes its tagline and the Projects link takes its name
+from its label and count. Compact navigation keeps the Projects label
+available to assistive technology. The existing browser accessibility check
+passes with the refreshed dependency.
