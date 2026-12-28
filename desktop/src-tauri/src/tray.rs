@@ -20,7 +20,7 @@ pub fn install<R: Runtime>(
     let menu = build_menu(app, snapshot)?;
     TrayIconBuilder::with_id(TRAY_ID)
         .menu(&menu)
-        .icon(if cfg!(target_os = "macos") {
+        .icon_templated(if cfg!(target_os = "macos") {
             tauri::image::Image::new_owned(
                 include_bytes!("../icons/tray-icon.rgba").to_vec(),
                 32,
@@ -31,7 +31,6 @@ pub fn install<R: Runtime>(
                 .cloned()
                 .ok_or_else(|| tauri::Error::AssetNotFound("default window icon".into()))?
         })
-        .icon_as_template(cfg!(target_os = "macos"))
         .tooltip("Envarium — connecting")
         .on_menu_event(handle_menu)
         .on_tray_icon_event(|tray, event| {
