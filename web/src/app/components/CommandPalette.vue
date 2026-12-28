@@ -200,7 +200,8 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
           @mouseenter="selected = index"
           @click="choose(item)"
         >
-          <span>{{ item.label }}</span><code>{{ item.hint }}</code>
+          <span>{{ item.label }}</span
+          ><code>{{ item.hint }}</code>
         </button>
         <p v-if="!filtered.length" class="empty">No matching commands.</p>
       </div>

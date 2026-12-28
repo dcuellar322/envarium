@@ -111,7 +111,8 @@ const {
             :class="`finding--${item.severity}`"
           >
             <div class="finding-head">
-              <span class="badge">{{ item.source }}</span><strong>{{ item.title }}</strong
+              <span class="badge">{{ item.source }}</span
+              ><strong>{{ item.title }}</strong
               ><b>{{ percent(item.confidence) }}</b>
             </div>
             <p>{{ item.summary }}</p>
@@ -123,7 +124,8 @@ const {
                 :disabled="action.isPending.value"
                 @click="action.mutate(suggestion.actionId)"
               >
-                {{ suggestion.name }}</button><button
+                {{ suggestion.name }}</button
+              ><button
                 class="quiet"
                 @click="feedback.mutate({ hypothesisId: item.id, verdict: 'accurate' })"
               >
@@ -210,9 +212,8 @@ const {
         <div v-if="recipes.isError.value" class="error">Automation recipes unavailable.</div>
         <article v-for="recipe in recipes.data.value" :key="recipe.id" class="recipe">
           <div>
-            <strong>{{ recipe.name }}</strong><span
-              >{{ recipe.triggerCode }} → {{ recipe.actionId }}</span
-            >
+            <strong>{{ recipe.name }}</strong
+            ><span>{{ recipe.triggerCode }} → {{ recipe.actionId }}</span>
           </div>
           <small
             >Cooldown {{ recipe.cooldownSeconds / 60 }}m · {{ recipe.runsToday }}/{{

@@ -37,6 +37,6 @@
   },
   "devDependencies": {
     "@tauri-apps/cli": "2.13.1",
-    "prettier": "3.10.3"
+    "prettier": "3.9.10"
   }
 }

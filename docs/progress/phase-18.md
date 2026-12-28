@@ -719,12 +719,18 @@ language and build tools, GitHub Actions, the Playwright CI image, and fixture
 dependencies. The release-time comparison used the registry timestamps and a
 ten-day cutoff. TypeScript and type-fest retain the existing compatibility pins.
 The updater uses the published Tauri plugin with the patched ZIP major.
+Prettier stays on the latest 3.9 patch to preserve the existing formatting.
+Go age stays on 1.3.1 to preserve the existing X25519 API compatibility.
+The desktop lock retains the previously locked field-offset 0.3.6 because
+the older non-yanked release introduced a vulnerable memoffset dependency.
+The new field-offset release has not reached ten days.
 
 RustSec flagged six vulnerability entries in the starting desktop lockfile.
 The refreshed graph clears the cookie, serde_json, and URL advisories.
-The moderate zbus advisory, RUSTSEC-2026-0724, remains until its patches
-meet the cooldown. GitHub's RustSec job reports findings and opens issues.
-It does not use a green job conclusion as proof of an advisory-free graph.
+The moderate zbus advisory, RUSTSEC-2026-0724, remains on the existing
+5.19.0 release until the patch meets the cooldown. The notification dependency
+remains on the newest release that can share the existing zbus 5 line.
+GitHub's RustSec job reports findings and opens issues.
 
 Verification includes Go unit tests, vet, vulnerability scanning, and
 the empty-database migration check, plus web and site lint, type checks,

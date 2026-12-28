@@ -3,7 +3,7 @@ module envarium.dev/envarium
 go 1.27.5
 
 require (
-	filippo.io/age v1.4.0
+	filippo.io/age v1.3.1
 	github.com/Microsoft/go-winio v0.6.4
 	github.com/coder/websocket v1.8.17
 	github.com/compose-spec/compose-go/v2 v2.18.0
