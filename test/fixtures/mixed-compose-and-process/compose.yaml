@@ -2,6 +2,6 @@ name: envarium-mixed-runtime-fixture
 
 services:
   database:
-    image: postgres:18.6-alpine
+    image: postgres:18.7-alpine
     ports:
       - "127.0.0.1::5432"

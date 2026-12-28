@@ -8,9 +8,9 @@ VERSION ?= 1.0.0
 COMMIT ?= $(shell git rev-parse --short=12 HEAD 2>/dev/null || printf unknown)
 BUILD_TIME ?= $(shell date -u +%Y-%m-%dT%H:%M:%SZ)
 LDFLAGS := -X envarium.dev/envarium/internal/foundation/buildinfo.version=$(VERSION) -X envarium.dev/envarium/internal/foundation/buildinfo.commit=$(COMMIT) -X envarium.dev/envarium/internal/foundation/buildinfo.builtAt=$(BUILD_TIME)
-OAPI_CODEGEN := $(GO) run github.com/oapi-codegen/oapi-codegen/v2/cmd/oapi-codegen@v2.8.0
+OAPI_CODEGEN := $(GO) run github.com/oapi-codegen/oapi-codegen/v2/cmd/oapi-codegen@v2.9.0
 SQLC := $(GO) run github.com/sqlc-dev/sqlc/cmd/sqlc@v1.31.1
-GOVULNCHECK := $(GO) run golang.org/x/vuln/cmd/govulncheck@v1.7.0
+GOVULNCHECK := $(GO) run golang.org/x/vuln/cmd/govulncheck@v1.11.0
 GOLANGCI_LINT := $(GO) run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.14.0
 PLATFORM_PACKAGES := ./internal/actions/adapters ./internal/agents/providers/process ./internal/bootstrap ./internal/foundation/repositoryfile ./internal/foundation/secretfile ./internal/platform/localipc ./internal/platform/processgroup ./internal/platform/sockets ./internal/plugins/adapters ./internal/runtime/process ./internal/support/adapters ./internal/terminal/adapters ./internal/transport/cli ./internal/ports/adapters
 

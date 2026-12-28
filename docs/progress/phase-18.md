@@ -698,3 +698,55 @@ exiting, while the parent drains the PTY through EOF before waiting for exit.
 Product PTY behavior and the literal-argument/no-side-effect assertions are
 unchanged. The synchronized fixture passes 30 race-enabled repetitions, its
 owning package suite, vet and strict lint.
+
+## 2026-12-28 dependency and workflow maintenance
+
+This slice addresses Phase 18's security review and CI compatibility criteria.
+The starting revision was `c94857e1ebc6b4b6615c241d49ad6af8d73e2e0a`.
+GitHub disabled Security and Nightly CLI snapshot after 60 days of inactivity.
+Both workflows were re-enabled and their states verified through GitHub.
+
+The [December 28 Security run](https://github.com/dcuellar322/envarium/actions/runs/52363457469)
+and a repeat audit on the starting lockfile reported 24 JavaScript advisories.
+After the update, the frozen install passes the strict ten-day age policy,
+the peer check passes, and `pnpm audit --audit-level low` reports zero known
+vulnerabilities. The upgraded versions addressing the critical cross-spawn
+and Vite advisories already meet the age requirement. The old age exceptions
+have expired and the strict global policy remains enabled.
+
+The refresh includes compatible JavaScript, Go, and Rust updates, pinned
+language and build tools, GitHub Actions, the Playwright CI image, and fixture
+dependencies. The release-time comparison used the registry timestamps and a
+ten-day cutoff. TypeScript and type-fest retain the existing compatibility pins.
+The updater uses the published Tauri plugin with the patched ZIP major.
+Prettier stays on the latest 3.9 patch to preserve the existing formatting.
+Go age stays on 1.3.1 to preserve the existing X25519 API compatibility.
+The desktop lock retains the previously locked field-offset 0.3.6 because
+the older non-yanked release introduced a vulnerable memoffset dependency.
+The new field-offset release has not reached ten days.
+
+RustSec flagged six vulnerability entries in the starting desktop lockfile.
+The refreshed graph clears the cookie, serde_json, and URL advisories.
+The project owner approved a ten-day release-age exception for
+RUSTSEC-2026-0724. The exception covers `zbus 5.19.1` and its matching
+`zbus_macros 5.19.1`, both published on December 28, 2026. The Linux
+dependency tree resolves the notification and single-instance plugins to
+the patched zbus 5 release. RustSec reports zero vulnerabilities on the
+resulting lockfile.
+
+Verification includes Go unit tests, vet, vulnerability scanning, and
+the empty-database migration check, plus web and site lint, type checks,
+unit tests, and production builds. Site build validation passes.
+
+The upgraded axe check identified two sidebar names that omitted visible text.
+The brand link now includes its tagline and the Projects link takes its name
+from its label and count. Compact navigation keeps the Projects label
+available to assistive technology. The existing browser accessibility check
+passes with the refreshed dependency.
+
+Linux CI exposed two stable two-pixel page-height changes with the refreshed
+browser stack. The port registry and telemetry consent captures matched
+across all three attempts in the
+[browser run](https://github.com/dcuellar322/envarium/actions/runs/52375793869/job/162003347342).
+The reviewed Linux baselines use those CI captures and retain the existing
+visual thresholds.
