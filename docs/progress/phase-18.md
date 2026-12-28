@@ -743,3 +743,10 @@ The brand link now includes its tagline and the Projects link takes its name
 from its label and count. Compact navigation keeps the Projects label
 available to assistive technology. The existing browser accessibility check
 passes with the refreshed dependency.
+
+Linux CI exposed two stable two-pixel page-height changes with the refreshed
+browser stack. The port registry and telemetry consent captures matched
+across all three attempts in the
+[browser run](https://github.com/dcuellar322/envarium/actions/runs/52375793869/job/162003347342).
+The reviewed Linux baselines use those CI captures and retain the existing
+visual thresholds.
