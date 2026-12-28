@@ -105,13 +105,11 @@ onBeforeUnmount(() => {
           aria-hidden="true"
         ></span>
         <div>
-          <strong>{{ operation.kind }}</strong
-          ><code>{{ operation.id }}</code
+          <strong>{{ operation.kind }}</strong><code>{{ operation.id }}</code
           ><small v-if="operation.errorMessage">{{ operation.errorMessage }}</small>
         </div>
         <div class="operation-state">
-          <span>{{ stateLabel(operation.state) }}</span
-          ><button
+          <span>{{ stateLabel(operation.state) }}</span><button
             v-if="!isTerminalOperation(operation.state)"
             type="button"
             :disabled="cancellation.isPending.value"

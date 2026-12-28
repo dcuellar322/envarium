@@ -20,8 +20,7 @@ defineEmits<{ acknowledge: [id: string] }>()
     </div>
     <div v-if="error" class="error">Notifications unavailable.</div>
     <article v-for="item in notifications" :key="item.id" class="notification">
-      <strong>{{ item.title }}</strong
-      ><span>{{ item.occurrences }}× · {{ item.code }}</span>
+      <strong>{{ item.title }}</strong><span>{{ item.occurrences }}× · {{ item.code }}</span>
       <p>{{ item.detail }}</p>
       <button class="quiet" :disabled="pending" @click="$emit('acknowledge', item.id)">
         Acknowledge

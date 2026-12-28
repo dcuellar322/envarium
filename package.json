@@ -4,7 +4,7 @@
   "private": true,
   "description": "A local, project-oriented development command center",
   "license": "Apache-2.0",
-  "packageManager": "pnpm@11.22.0",
+  "packageManager": "pnpm@11.29.1",
   "engines": {
     "node": "^22.23.4 || ^24.22.1 || >=26.12.1"
   },
@@ -36,7 +36,7 @@
     "site:validate": "pnpm --filter @envarium/site validate"
   },
   "devDependencies": {
-    "@tauri-apps/cli": "2.12.3",
-    "prettier": "3.9.6"
+    "@tauri-apps/cli": "2.13.1",
+    "prettier": "3.10.3"
   }
 }

@@ -698,3 +698,34 @@ exiting, while the parent drains the PTY through EOF before waiting for exit.
 Product PTY behavior and the literal-argument/no-side-effect assertions are
 unchanged. The synchronized fixture passes 30 race-enabled repetitions, its
 owning package suite, vet and strict lint.
+
+## 2026-12-28 dependency and workflow maintenance
+
+This slice addresses Phase 18's security review and CI compatibility criteria.
+The starting revision was `c94857e1ebc6b4b6615c241d49ad6af8d73e2e0a`.
+GitHub disabled Security and Nightly CLI snapshot after 60 days of inactivity.
+Both workflows were re-enabled and their states verified through GitHub.
+
+The [December 28 Security run](https://github.com/dcuellar322/envarium/actions/runs/52363457469)
+and a repeat audit on the starting lockfile reported 24 JavaScript advisories.
+After the update, the frozen install passes the strict ten-day age policy,
+the peer check passes, and `pnpm audit --audit-level low` reports zero known
+vulnerabilities. The upgraded versions addressing the critical cross-spawn
+and Vite advisories already meet the age requirement. The old age exceptions
+have expired and the strict global policy remains enabled.
+
+The refresh includes compatible JavaScript, Go, and Rust updates, pinned
+language and build tools, GitHub Actions, the Playwright CI image, and fixture
+dependencies. The release-time comparison used the registry timestamps and a
+ten-day cutoff. TypeScript and type-fest retain the existing compatibility pins.
+The updater uses the published Tauri plugin with the patched ZIP major.
+
+RustSec flagged six vulnerability entries in the starting desktop lockfile.
+The refreshed graph clears the cookie, serde_json, and URL advisories.
+The moderate zbus advisory, RUSTSEC-2026-0724, remains until its patches
+meet the cooldown. GitHub's RustSec job reports findings and opens issues.
+It does not use a green job conclusion as proof of an advisory-free graph.
+
+Verification includes Go unit tests, vet, vulnerability scanning, and
+the empty-database migration check, plus web and site lint, type checks,
+unit tests, and production builds. Site build validation passes.
