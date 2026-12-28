@@ -727,10 +727,12 @@ The new field-offset release has not reached ten days.
 
 RustSec flagged six vulnerability entries in the starting desktop lockfile.
 The refreshed graph clears the cookie, serde_json, and URL advisories.
-The moderate zbus advisory, RUSTSEC-2026-0724, remains on the existing
-5.19.0 release until the patch meets the cooldown. The notification dependency
-remains on the newest release that can share the existing zbus 5 line.
-GitHub's RustSec job reports findings and opens issues.
+The project owner approved a ten-day release-age exception for
+RUSTSEC-2026-0724. The exception covers `zbus 5.19.1` and its matching
+`zbus_macros 5.19.1`, both published on December 28, 2026. The Linux
+dependency tree resolves the notification and single-instance plugins to
+the patched zbus 5 release. RustSec reports zero vulnerabilities on the
+resulting lockfile.
 
 Verification includes Go unit tests, vet, vulnerability scanning, and
 the empty-database migration check, plus web and site lint, type checks,
